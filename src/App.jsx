@@ -1,7 +1,7 @@
 import React from 'react';
-import './App.css'; // Mantenemos el archivo de estilos
-import NavBar from './Components/NavBar/NavBar'; // Importa el componente NavBar
-import ItemListContainer from './Components/ItemListContainer/ItemListContainer'; // Importa el componente ItemListContainer
+import './App.css'; 
+import NavBar from './Components/NavBar/NavBar'; 
+import ItemListContainer from './Components/ItemListContainer/ItemListContainer'; 
 
 function App() {
   return (

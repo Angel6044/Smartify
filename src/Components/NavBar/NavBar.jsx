@@ -1,4 +1,4 @@
-
+import './NavBar.css'; 
 import CartWidget from '../CartWidget/CartWidget'; // Importa el componente CartWidget
 
 const NavBar = () => {
