@@ -1,18 +1,22 @@
-import './NavBar.css'; 
-import CartWidget from '../CartWidget/CartWidget'; // Importa el componente CartWidget
+import './NavBar.css';
+import CartWidget from '../CartWidget/CartWidget';
+import { Link } from 'react-router-dom';
 
 const NavBar = () => {
   return (
     <nav className="navbar">
       <div className="brand">
-        <h1>SMARTIFY</h1> {/* Nombre de tu tienda */}
+        <Link to="/">
+          <h1>SMARTIFY</h1>
+        </Link>
       </div>
       <ul className="nav-links">
-        <li><a href="#home">Inicio</a></li>
-        <li><a href="#category1">Categoría 1</a></li>
-        <li><a href="#category2">Categoría 2</a></li>
+        <li><Link to="/">Inicio</Link></li>
+        <li><Link to="/category/Gaming y Entretenimiento">Gaming</Link></li>
+        <li><Link to="/category/Computación y Oficina">Computación</Link></li>
+        <li><Link to="/category/Auto y Movilidad">Auto</Link></li>
       </ul>
-      <CartWidget /> {/* Renderiza el componente CartWidget */}
+      <CartWidget />
     </nav>
   );
 };
