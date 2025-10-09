@@ -1,7 +1,7 @@
-import './ItemCount.css';
 import { useState } from 'react';
+import './ItemCount.css';
 
-const ItemCount = ({ stock, initial, onAdd }) => {
+const ItemCount = ({ initial = 1, stock = 0, onAdd }) => {
   const [quantity, setQuantity] = useState(initial);
 
   const increment = () => {
@@ -16,20 +16,45 @@ const ItemCount = ({ stock, initial, onAdd }) => {
     }
   };
 
+  const handleAdd = () => {
+    if (quantity > 0 && quantity <= stock) {
+      onAdd(quantity);
+    }
+  };
+
   return (
     <div className="item-count">
-      <div className="quantity-controls">
-        <button onClick={decrement}>-</button>
-        <span>{quantity}</span>
-        <button onClick={increment}>+</button>
+      <div className="count-controls">
+        <button 
+          className="count-btn" 
+          onClick={decrement}
+          disabled={quantity <= 1}
+        >
+          -
+        </button>
+        
+        <span className="count-display">{quantity}</span>
+        
+        <button 
+          className="count-btn" 
+          onClick={increment}
+          disabled={quantity >= stock}
+        >
+          +
+        </button>
       </div>
+      
       <button 
-        className="add-to-cart-btn" 
-        onClick={() => onAdd(quantity)}
+        className="add-to-cart-btn"
+        onClick={handleAdd}
         disabled={stock === 0}
       >
-        {stock === 0 ? 'Sin stock' : 'Agregar al carrito'}
+        Agregar al Carrito
       </button>
+      
+      <p className={`stock-message ${stock < 5 ? 'low-stock' : ''}`}>
+        {stock === 0 ? 'Sin stock' : `Stock: ${stock} unidades`}
+      </p>
     </div>
   );
 };

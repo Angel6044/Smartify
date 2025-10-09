@@ -1,11 +1,15 @@
-import './CartWidget.css';
+import { useCart } from "../../context/CartContext";
+import { Link } from "react-router-dom";
 
 const CartWidget = () => {
+  const { getTotalItems } = useCart();
+  const totalItems = getTotalItems();
+
   return (
-    <div className="cart-widget">
-      🛒
-      <span className="notification-bubble">0</span>
-    </div>
+    <Link to="/cart" className="cart-widget">
+      🛒 
+      {totalItems > 0 && <span className="cart-count">{totalItems}</span>}
+    </Link>
   );
 };
 

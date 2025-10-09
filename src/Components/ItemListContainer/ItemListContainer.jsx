@@ -1,40 +1,66 @@
-import './ItemListContainer.css';
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import ItemList from '../ItemList/ItemList';
-import { getProducts, getProductsByCategory } from '../../products';
+import { getProducts, getProductsByCategory } from '../../services/firebase/products';
+import Loader from '../Common/Loader';
 
 const ItemListContainer = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
   const { categoryId } = useParams();
 
   useEffect(() => {
     setLoading(true);
-    
-    const fetchProducts = categoryId ? 
-      getProductsByCategory(categoryId) : 
-      getProducts();
-    
-    fetchProducts
-      .then((data) => {
-        setProducts(data);
+    setError(null);
+
+    const fetchProducts = async () => {
+      try {
+        let productsData;
+        
+        if (categoryId) {
+          productsData = await getProductsByCategory(categoryId);
+        } else {
+          productsData = await getProducts();
+        }
+        
+        setProducts(productsData);
+      } catch (err) {
+        setError('Error al cargar los productos');
+        console.error('Error:', err);
+      } finally {
         setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching products:", error);
-        setLoading(false);
-      });
+      }
+    };
+
+    fetchProducts();
   }, [categoryId]);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{error}</h2>
+        <button onClick={() => window.location.reload()}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="item-list-container">
-      <h2>{categoryId ? `Categoría: ${categoryId}` : 'Todos nuestros productos'}</h2>
-      {loading ? (
-        <p>Cargando productos...</p>
-      ) : (
-        <ItemList products={products} />
-      )}
+      <h1>
+        {categoryId 
+          ? `Productos de ${categoryId}`
+          : 'Todos nuestros productos'
+        }
+      </h1>
+      <ItemList products={products} />
     </div>
   );
 };
